@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quản lý đơn hàng – Green Paws</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF9E8;--green:#4C7A57;--greend:#2F5239;--greenl:#D5E6D0;--pink:#F4B8C5;--pinkl:#FCE4E9;--pinkd:#C9576F;--ink:#22302A;--muted:#5F6E65;--line:#E8E2D0}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:14px;line-height:1.5}
+button,input,select{font:inherit}
+a{color:inherit}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:1.15rem;color:var(--greend);margin-right:auto}
+.who{color:var(--muted);font-size:.85rem}
+.btn{display:inline-block;padding:8px 14px;border-radius:10px;border:1px solid var(--green);background:#fff;color:var(--greend);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--greenl)}
+.btn.p{background:var(--green);color:#fff}
+.btn.p:hover{background:var(--greend)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn.danger{border-color:#e3a0ad;color:var(--pinkd)}
+.btn.danger:hover{background:var(--pinkl)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 20px 60px}
+.gate{max-width:440px;margin:12vh auto;background:#fff;padding:32px;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.gate h2{color:var(--greend);margin-bottom:8px}
+.gate p{color:var(--muted);margin-bottom:18px}
+.err{color:#d93025;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#fff;border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+.stat small{color:var(--muted);display:block}
+.stat b{font-size:1.45rem;color:var(--greend)}
+.stat.hot b{color:var(--pinkd)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.tab{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:500}
+.tab[aria-pressed=true]{background:var(--greend);color:#fff;border-color:var(--greend)}
+.tab i{font-style:normal;opacity:.75;margin-left:4px}
+.bar input,.bar select{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.bar input{min-width:240px;flex:1}
+.list{display:grid;gap:12px}
+.ord{background:#fff;border-radius:16px;border:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:1.1fr 1.4fr 230px;gap:18px;transition:box-shadow .4s}
+.ord.flash{border-color:var(--pinkd);box-shadow:0 0 0 4px var(--pinkl)}
+.ord h3{font-size:1rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.code{font-family:ui-monospace,Consolas,monospace;background:var(--greenl);color:var(--greend);padding:1px 8px;border-radius:8px;font-size:.85rem}
+.muted{color:var(--muted);font-size:.82rem}
+.cus{margin-top:6px}
+.cus b{font-size:.98rem}
+.items{margin:0 0 6px;padding-left:18px}
+.items li{margin:2px 0}
+.items span{color:var(--muted)}
+.money{display:flex;justify-content:space-between;font-size:.85rem}
+.money.t{font-size:1.05rem;font-weight:700;color:var(--greend);margin-top:4px;border-top:1px dashed var(--line);padding-top:4px}
+.st{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600}
+.st-0{background:var(--pinkl);color:#a3324a}.st-1{background:#FFF0C7;color:#8a6200}.st-2{background:#DCEBFF;color:#1d4f91}.st-3{background:var(--greenl);color:var(--greend)}.st-4{background:#eee;color:#777}
+.acts{display:flex;flex-direction:column;gap:8px}
+.acts select{padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.acts label{font-size:.8rem;color:var(--muted)}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.note{background:var(--cream);border-radius:10px;padding:6px 10px;margin-top:6px;font-size:.85rem}
+.empty{text-align:center;color:var(--muted);padding:50px;background:#fff;border-radius:16px;border:1px solid var(--line)}
+a.tel{color:var(--greend);font-weight:600;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--greend);color:#fff;padding:10px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+@media(max-width:900px){.ord{grid-template-columns:1fr}.bar input{min-width:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>🐾 Green Paws · Quản lý đơn hàng</h1>
+  <span class="who" id="who"></span>
+  <a class="btn sm" href="/">Về trang web</a>
+  <button class="btn sm" id="out" type="button" hidden>Đăng xuất</button>
+</header>
+
+<section class="gate" id="gate">
+  <h2>Khu vực quản lý</h2>
+  <p>Chỉ tài khoản Google của chủ shop mới xem và xử lý được đơn hàng.</p>
+  <button class="btn p" id="gg" type="button">Đăng nhập bằng Google</button>
+  <div class="err" id="gerr"></div>
+</section>
+
+<main class="wrap" id="app" hidden>
+  <div class="stats">
+    <div class="stat hot"><small>Đơn mới chờ xác nhận</small><b id="s-new">0</b></div>
+    <div class="stat"><small>Đang xử lý (đã xác nhận + đang giao)</small><b id="s-proc">0</b></div>
+    <div class="stat"><small>Đơn hôm nay</small><b id="s-today">0</b></div>
+    <div class="stat"><small>Doanh thu hôm nay (trừ đơn hủy)</small><b id="s-rev-today">0đ</b></div>
+    <div class="stat"><small>Doanh thu tháng này (trừ đơn hủy)</small><b id="s-rev-month">0đ</b></div>
+  </div>
+  <div class="bar">
+    <div class="tabs" id="tabs"></div>
+    <input id="q" type="search" placeholder="Tìm theo mã đơn, tên khách, số điện thoại, sản phẩm..." aria-label="Tìm đơn">
+    <select id="period" aria-label="Thời gian">
+      <option value="all">Tất cả thời gian</option>
+      <option value="today">Hôm nay</option>
+      <option value="7">7 ngày qua</option>
+      <option value="month">Tháng này</option>
+    </select>
+    <button class="btn" id="csv" type="button">⬇ Xuất Excel (CSV)</button>
+    <button class="btn" id="bell" type="button">🔔 Bật thông báo đơn mới</button>
+  </div>
+  <div class="list" id="list"><div class="empty">Đang tải đơn hàng...</div></div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAAqLRD_AYflbExKif6oJvotA6Uu3RVd68",
+  authDomain: "greenpaws-aeb65.firebaseapp.com",
+  projectId: "greenpaws-aeb65",
+  storageBucket: "greenpaws-aeb65.firebasestorage.app",
+  messagingSenderId: "128631722568",
+  appId: "1:128631722568:web:b9dcddf918c3ccfa7cfe7d"
+};
+const ADMIN = "greenpaws12345@gmail.com";
+const ST = ["Mới", "Đã xác nhận", "Đang giao", "Đã giao", "Đã hủy"];
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = (i) => document.getElementById(i);
+const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const money = (n) => (Number(n) || 0).toLocaleString("vi-VN") + "đ";
+const fold = (x) => String(x ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+const short = (id) => id.slice(0, 8).toUpperCase();
+const when = (o) => (o.createdAt && o.createdAt.toDate ? o.createdAt.toDate() : null);
+const stIdx = (s) => { const i = ST.indexOf(s); return i < 0 ? 1 : i; };
+const payTxt = (p) => (p === "BANK" ? "Chuyển khoản" : "COD – thu tiền khi giao");
+
+let orders = [], tab = "all", q = "", period = "all", unsub = null, first = true, flash = new Set();
+
+function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200); }
+
+$("gg").onclick = async () => {
+  $("gerr").textContent = "";
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { $("gerr").textContent = e.code === "auth/popup-blocked" ? "Trình duyệt chặn cửa sổ bật lên, hãy cho phép popup rồi thử lại." : e.code === "auth/popup-closed-by-user" ? "" : "Lỗi: " + e.message; }
+};
+$("out").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, (u) => {
+  if (unsub) { unsub(); unsub = null; }
+  $("who").textContent = u ? u.email : "";
+  $("out").hidden = !u;
+  const ok = !!u && (u.email || "").toLowerCase() === ADMIN;
+  $("gate").hidden = ok;
+  $("app").hidden = !ok;
+  $("gg").hidden = !!u;
+  $("gerr").textContent = u && !ok ? "Tài khoản " + u.email + " không có quyền quản lý. Hãy bấm Đăng xuất rồi đăng nhập bằng Gmail của shop." : "";
+  if (ok) listen();
+});
+
+function listen() {
+  first = true;
+  unsub = onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+    const fresh = first ? [] : snap.docChanges().filter((c) => c.type === "added").map((c) => c.doc.id);
+    orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    if (fresh.length) newOrders(fresh);
+    first = false;
+    draw();
+  }, (err) => {
+    $("list").innerHTML = '<div class="empty">Không tải được đơn hàng: ' + (err.code === "permission-denied" ? "Firebase chưa cấp quyền cho tài khoản quản lý (cần cập nhật Quy tắc Firestore)." : esc(err.message)) + "</div>";
+  });
+}
+
+function newOrders(ids) {
+  ids.forEach((id) => flash.add(id));
+  setTimeout(() => { ids.forEach((id) => flash.delete(id)); draw(); }, 15000);
+  toast("🛒 Có " + ids.length + " đơn hàng mới!");
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.18].forEach((t) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.15, ac.currentTime + t); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + t + 0.15); o.start(ac.currentTime + t); o.stop(ac.currentTime + t + 0.16); });
+  } catch (e) {}
+  if ("Notification" in window && Notification.permission === "granted") {
+    const o = orders.find((x) => x.id === ids[0]);
+    new Notification("Green Paws: có đơn hàng mới", { body: o ? (o.name || "") + " · " + money(o.total) : ids.length + " đơn mới" });
+  }
+}
+function bellLabel() {
+  if (!("Notification" in window)) { $("bell").hidden = true; return; }
+  $("bell").textContent = Notification.permission === "granted" ? "🔔 Thông báo đơn mới: đang bật" : "🔔 Bật thông báo đơn mới";
+}
+$("bell").onclick = async () => { if ("Notification" in window) { await Notification.requestPermission(); bellLabel(); } };
+bellLabel();
+
+function inPeriod(o) {
+  if (period === "all") return true;
+  const d = when(o); if (!d) return false;
+  const now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (period === "today") return d >= start;
+  if (period === "7") return d >= new Date(start.getTime() - 6 * 864e5);
+  if (period === "month") return d >= new Date(now.getFullYear(), now.getMonth(), 1);
+  return true;
+}
+function matchQ(o) {
+  if (!q) return true;
+  const hay = fold([short(o.id), o.id, o.name, o.phone, o.email, o.address, (o.items || []).map((i) => i.name).join(" ")].join(" "));
+  return hay.includes(q);
+}
+function visible() { return orders.filter((o) => (tab === "all" || (o.status || "Mới") === tab) && inPeriod(o) && matchQ(o)); }
+
+function stats() {
+  const now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), m0 = new Date(now.getFullYear(), now.getMonth(), 1);
+  let nNew = 0, nProc = 0, nToday = 0, rToday = 0, rMonth = 0;
+  orders.forEach((o) => {
+    const s = o.status || "Mới", d = when(o), ok = s !== "Đã hủy";
+    if (s === "Mới") nNew++;
+    if (s === "Đã xác nhận" || s === "Đang giao") nProc++;
+    if (d && d >= d0) { nToday++; if (ok) rToday += Number(o.total) || 0; }
+    if (d && d >= m0 && ok) rMonth += Number(o.total) || 0;
+  });
+  $("s-new").textContent = nNew; $("s-proc").textContent = nProc; $("s-today").textContent = nToday;
+  $("s-rev-today").textContent = money(rToday); $("s-rev-month").textContent = money(rMonth);
+  document.title = (nNew ? "(" + nNew + ") " : "") + "Quản lý đơn hàng – Green Paws";
+  const cnt = (s) => orders.filter((o) => (o.status || "Mới") === s).length;
+  $("tabs").innerHTML = [["all", "Tất cả", orders.length]].concat(ST.map((s) => [s, s, cnt(s)]))
+    .map((t) => '<button class="tab" type="button" data-tab="' + esc(t[0]) + '" aria-pressed="' + (tab === t[0]) + '">' + esc(t[1]) + "<i>" + t[2] + "</i></button>").join("");
+}
+
+function card(o) {
+  const s = o.status || "Mới", i = stIdx(s), d = when(o), next = ST[i + 1] && i < 3 ? ST[i + 1] : null;
+  const phone = String(o.phone || "").replace(/[^\d+]/g, "");
+  const items = (o.items || []).map((it) => "<li>" + esc(it.name || it.k || "?") + " <span>× " + (it.qty || 1) + (it.sum != null ? " = " + money(it.sum) : "") + "</span></li>").join("");
+  return '<article class="ord' + (flash.has(o.id) ? " flash" : "") + '" data-id="' + o.id + '">' +
+    '<div><h3><span class="code">#' + short(o.id) + '</span><span class="st st-' + i + '">' + esc(s) + "</span></h3>" +
+      '<div class="muted">' + (d ? d.toLocaleString("vi-VN") : "Không rõ thời gian") + "</div>" +
+      '<div class="cus"><b>' + esc(o.name || "(không tên)") + "</b><br>" +
+        (phone ? '<a class="tel" href="tel:' + esc(phone) + '">📞 ' + esc(o.phone) + '</a> · <a class="tel" href="https://zalo.me/' + esc(phone.replace(/^\+84/, "0")) + '" target="_blank" rel="noopener">Zalo</a><br>' : "") +
+        '<span class="muted">' + esc(o.email || "") + "</span></div>" +
+      '<div class="note">📍 ' + esc(o.address || "(chưa có địa chỉ)") + (o.area ? '<br><span class="muted">' + esc(o.area) + "</span>" : "") + "</div></div>" +
+    "<div><ul class=\"items\">" + (items || "<li>(không có sản phẩm)</li>") + "</ul>" +
+      '<div class="money"><span>Tạm tính</span><span>' + money(o.subtotal) + "</span></div>" +
+      '<div class="money"><span>Phí giao hàng</span><span>' + (Number(o.shipping) ? money(o.shipping) : "Miễn phí") + "</span></div>" +
+      (Number(o.discount) ? '<div class="money"><span>Giảm giá' + (o.code ? " (" + esc(o.code) + ")" : "") + '</span><span>−' + money(o.discount) + "</span></div>" : "") +
+      '<div class="money t"><span>Tổng thu</span><span>' + money(o.total) + "</span></div>" +
+      '<div class="muted">' + payTxt(o.payment) + "</div>" +
+      (o.note ? '<div class="note">📝 ' + esc(o.note) + "</div>" : "") + "</div>" +
+    '<div class="acts"><label>Trạng thái đơn</label><select data-st>' + ST.map((x) => "<option" + (x === s ? " selected" : "") + ">" + x + "</option>").join("") + (ST.includes(s) ? "" : "<option selected>" + esc(s) + "</option>") + "</select>" +
+      (next ? '<button class="btn p sm" type="button" data-next="' + next + '">→ ' + next + "</button>" : "") +
+      '<div class="row"><button class="btn sm" type="button" data-copy>📋 Sao chép đơn</button>' +
+      '<button class="btn sm danger" type="button" data-del>Xóa</button></div></div>' +
+  "</article>";
+}
+function draw() {
+  stats();
+  const v = visible();
+  $("list").innerHTML = v.length ? v.map(card).join("") : '<div class="empty">' + (orders.length ? "Không có đơn nào khớp bộ lọc." : "Chưa có đơn hàng nào.") + "</div>";
+}
+
+async function setStatus(id, s) {
+  try { await updateDoc(doc(db, "orders", id), { status: s, updatedAt: serverTimestamp() }); toast("Đã chuyển đơn #" + short(id) + " sang \"" + s + "\""); }
+  catch (e) { toast(e.code === "permission-denied" ? "Không có quyền sửa đơn (cần cập nhật Quy tắc Firestore)." : "Lỗi: " + e.message); draw(); }
+}
+function orderText(o) {
+  const d = when(o);
+  return ["Đơn #" + short(o.id) + (d ? " – " + d.toLocaleString("vi-VN") : ""),
+    "Khách: " + (o.name || "") + " – " + (o.phone || ""),
+    "Địa chỉ: " + (o.address || "") + (o.area ? " (" + o.area + ")" : ""),
+    ...(o.items || []).map((i) => "- " + i.name + " × " + i.qty + (i.sum != null ? ": " + money(i.sum) : "")),
+    "Phí ship: " + (Number(o.shipping) ? money(o.shipping) : "Miễn phí") + (Number(o.discount) ? " | Giảm: " + money(o.discount) : ""),
+    "TỔNG THU: " + money(o.total) + " (" + payTxt(o.payment) + ")",
+    o.note ? "Ghi chú: " + o.note : ""].filter(Boolean).join("\n");
+}
+
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; draw(); return; }
+  const card = e.target.closest(".ord"); if (!card) return;
+  const id = card.dataset.id, o = orders.find((x) => x.id === id); if (!o) return;
+  const nx = e.target.closest("[data-next]"); if (nx) { nx.disabled = true; setStatus(id, nx.dataset.next); return; }
+  if (e.target.closest("[data-copy]")) { try { await navigator.clipboard.writeText(orderText(o)); toast("Đã sao chép đơn #" + short(id) + ", dán gửi shipper/Zalo được ngay"); } catch (x) { toast("Không sao chép được"); } return; }
+  if (e.target.closest("[data-del]")) {
+    if (!confirm("Xóa hẳn đơn #" + short(id) + " của " + (o.name || "khách") + "? Không khôi phục được.")) return;
+    try { await deleteDoc(doc(db, "orders", id)); toast("Đã xóa đơn #" + short(id)); }
+    catch (x) { toast(x.code === "permission-denied" ? "Không có quyền xóa đơn (cần cập nhật Quy tắc Firestore)." : "Lỗi: " + x.message); }
+  }
+});
+document.addEventListener("change", (e) => {
+  const sel = e.target.closest("[data-st]"); if (!sel) return;
+  const id = sel.closest(".ord").dataset.id; setStatus(id, sel.value);
+});
+$("q").oninput = function () { q = fold(this.value.trim()); draw(); };
+$("period").onchange = function () { period = this.value; draw(); };
+
+$("csv").onclick = () => {
+  const v = visible(); if (!v.length) { toast("Không có đơn để xuất"); return; }
+  const head = ["Mã đơn", "Thời gian", "Trạng thái", "Khách", "SĐT", "Email", "Địa chỉ", "Khu vực", "Sản phẩm", "Tạm tính", "Phí ship", "Mã KM", "Giảm", "Tổng", "Thanh toán", "Ghi chú"];
+  const cell = (x) => '"' + String(x ?? "").replace(/"/g, '""') + '"';
+  const rows = v.map((o) => { const d = when(o); return [short(o.id), d ? d.toLocaleString("vi-VN") : "", o.status || "Mới", o.name, "'" + (o.phone || ""), o.email, o.address, o.area,
+    (o.items || []).map((i) => i.name + " x" + i.qty).join("; "), o.subtotal || 0, o.shipping || 0, o.code || "", o.discount || 0, o.total || 0, o.payment === "BANK" ? "Chuyển khoản" : "COD", o.note || ""].map(cell).join(","); });
+  const blob = new Blob(["﻿" + [head.map(cell).join(",")].concat(rows).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "don-hang-greenpaws-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+</script>
+</body>
+</html>
