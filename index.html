@@ -540,3 +540,202 @@ $("goAdv").onclick=function(){
 26px; cursor: pointer; } .gp-cart-items { flex: 1; overflow-y: auto; padding: 16px; } .gp-cart-item { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #f0f0f0; } .gp-cart-item img { width: 55px; height: 55px; object-fit: cover; border-radius: 6px; } .gp-cart-footer { padding: 16px 20px; border-top: 1px solid #eee; background: #fafafa; } .gp-checkout-btn { width: 100%; padding: 12px; background: #2e7d32; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; } </style> <div id="gp-cart-overlay" class="gp-cart-overlay"></div> <div id="gp-cart-drawer" class="gp-cart-drawer"> <div class="gp-cart-header"> <span>Giỏ hàng của bạn 🐾</span> <button id="gp-close-cart" class="gp-close-btn">&times;</button> </div> <div id="gp-cart-items" class="gp-cart-items"></div> <div class="gp-cart-footer"> <div style="display:flex; justify-content:space-between; font-size:16px;"> <span>Tổng cộng:</span> <strong id="gp-cart-total" style="color:#2e7d32;">0đ</strong> </div> <button class="gp-checkout-btn" onclick="alert('Chức năng đặt hàng đang được kết nối!')">Tiến hành đặt hàng</button> </div> </div> 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập - Pet Shop</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fff5eb, #ffe4cc);
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    h2 { margin: 0 0 6px; text-align: center; color: #ff7a3d; }
+    p.desc { margin: 0 0 22px; text-align: center; color: #666; font-size: 14px; }
+    .group { margin-bottom: 14px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: #333; }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    input:focus { outline: none; border-color: #ff7a3d; }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #ff7a3d;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    button:hover { background: #e8662b; }
+    button:disabled { background: #ccc; cursor: not-allowed; }
+    .switch { margin-top: 16px; text-align: center; font-size: 14px; }
+    .switch a { color: #ff7a3d; font-weight: 600; cursor: pointer; text-decoration: underline; }
+    .status { margin-top: 14px; text-align: center; font-size: 14px; min-height: 20px; }
+    .err { color: #d93025; }
+    .ok { color: #188038; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- FORM ĐĂNG NHẬP -->
+    <form id="loginForm">
+      <h2>🐾 Đăng nhập Pet Shop</h2>
+      <p class="desc">Chào mừng bạn quay lại với thế giới thú cưng</p>
+      <div class="group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="nhapemail@gmail.com" required />
+      </div>
+      <div class="group">
+        <label>Mật khẩu</label>
+        <input type="password" id="loginPass" placeholder="Nhập mật khẩu" required />
+      </div>
+      <button type="submit" id="btnLogin">Đăng nhập</button>
+      <div class="switch">
+        Chưa có tài khoản? <a id="toRegister">Đăng ký ngay</a>
+      </div>
+    </form>
+
+    <!-- FORM ĐĂNG KÝ -->
+    <form id="registerForm" class="hidden">
+      <h2>🐶 Tạo tài khoản mới</h2>
+      <p class="desc">Đăng ký miễn phí để mua sắm & đặt lịch cho bé cưng</p>
+      <div class="group">
+        <label>Tên hiển thị</label>
+        <input type="text" id="regName" placeholder="Ví dụ: Minh Anh" required />
+      </div>
+      <div class="group">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="nhapemail@gmail.com" required />
+      </div>
+      <div class="group">
+        <label>Mật khẩu</label>
+        <input type="password" id="regPass" placeholder="Tối thiểu 6 ký tự" minlength="6" required />
+      </div>
+      <button type="submit" id="btnRegister">Đăng ký tài khoản</button>
+      <div class="switch">
+        Đã có tài khoản? <a id="toLogin">Quay lại đăng nhập</a>
+      </div>
+    </form>
+
+    <div id="statusMsg" class="status"></div>
+  </div>
+
+  <!-- KẾT NỐI FIREBASE AUTH -->
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      updateProfile
+    } from "https://gstatic.com";
+
+    // ⚠️ DÁN MÃ FIREBASE CONFIG CỦA BẠN VÀO ĐÂY:
+    const firebaseConfig = {
+      apiKey: "DAN_API_KEY_CUA_BAN",
+      authDomain: "DAN_AUTH_DOMAIN",
+      projectId: "DAN_PROJECT_ID",
+      storageBucket: "DAN_STORAGE_BUCKET",
+      messagingSenderId: "DAN_SENDER_ID",
+      appId: "DAN_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const statusMsg = document.getElementById('statusMsg');
+
+    function showMsg(text, isError = true) {
+      statusMsg.textContent = text;
+      statusMsg.className = 'status ' + (isError ? 'err' : 'ok');
+    }
+
+    document.getElementById('toRegister').onclick = () => {
+      statusMsg.textContent = '';
+      loginForm.classList.add('hidden');
+      registerForm.classList.remove('hidden');
+    };
+
+    document.getElementById('toLogin').onclick = () => {
+      statusMsg.textContent = '';
+      registerForm.classList.add('hidden');
+      loginForm.classList.remove('hidden');
+    };
+
+    // XỬ LÝ ĐĂNG KÝ THẬT
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnRegister');
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const pass = document.getElementById('regPass').value;
+
+      btn.disabled = true;
+      showMsg('Đang tạo tài khoản...', false);
+
+      try {
+        const userCred = await createUserWithEmailAndPassword(auth, email, pass);
+        await updateProfile(userCred.user, { displayName: name });
+        showMsg('Đăng ký thành công! Đang vào trang chủ...', false);
+        setTimeout(() => window.location.href = 'index.html', 1000);
+      } catch (error) {
+        btn.disabled = false;
+        if (error.code === 'auth/email-already-in-use') {
+          showMsg('Email này đã được người khác đăng ký!');
+        } else if (error.code === 'auth/weak-password') {
+          showMsg('Mật khẩu phải có ít nhất 6 ký tự!');
+        } else {
+          showMsg('Lỗi: ' + error.message);
+        }
+      }
+    });
+
+    // XỬ LÝ ĐĂNG NHẬP THẬT
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnLogin');
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPass').value;
+
+      btn.disabled = true;
+      showMsg('Đang kiểm tra tài khoản...', false);
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showMsg('Đăng nhập thành công! Đang chuyển trang...', false);
+        setTimeout(() => window.location.href = 'index.html', 800);
+      } catch (error) {
+        btn.disabled = false;
+        showMsg('Sai email hoặc mật khẩu!');
+      }
+    });
+  </script>
+</body>
+</html>
