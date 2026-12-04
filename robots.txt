@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /index-backup.html
+
+Sitemap: https://greenpawspetshopwebsitecom.vercel.app/sitemap.xml
